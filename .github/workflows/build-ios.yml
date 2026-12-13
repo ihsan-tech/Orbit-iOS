@@ -11,6 +11,7 @@ permissions:
 jobs:
   build:
     runs-on: macos-15
+
     steps:
       - uses: actions/checkout@v4
 
@@ -25,6 +26,14 @@ jobs:
         working-directory: orbit
         run: npm install
 
+      - name: Fix iOS build script
+        working-directory: orbit
+        run: |
+          sed -i '' 's/--packagemanager SPM//g' scripts/build-ios.sh
+          sed -i '' 's|-project ios/App/App.xcodeproj|-workspace ios/App/App.xcworkspace|g' scripts/build-ios.sh
+          pod --version
+          xcodebuild -version
+
       - name: Build IPA
         working-directory: orbit
         run: npm run build:ipa
@@ -34,3 +43,4 @@ jobs:
         with:
           name: Orbit-IPA
           path: orbit/dist/Orbit.ipa
+          if-no-files-found: error
