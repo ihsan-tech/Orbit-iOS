@@ -31,8 +31,7 @@ jobs:
         run: |
           sed -i '' 's/--packagemanager SPM//g' scripts/build-ios.sh
           sed -i '' 's|-project ios/App/App.xcodeproj|-workspace ios/App/App.xcworkspace|g' scripts/build-ios.sh
-          pod --version
-          xcodebuild -version
+          sed -i '' 's|xcrun lipo -verify_arch arm64 "$APP/$EXE"|xcrun lipo "$APP/$EXE" -verify_arch arm64|' scripts/build-ios.sh
 
       - name: Build IPA
         working-directory: orbit
